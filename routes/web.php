@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\NilaiKuliahDBController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DosenController;
 use App\Http\Controllers\PegawaiController;
@@ -60,3 +61,8 @@ Route::get('/pegawaiedit/{id}', [PegawaiDBController::class, 'edit']);
 Route::post('/pegawaiupdate', [PegawaiDBController::class, 'update']);
 Route::get('/pegawaihapus/{id}', [PegawaiDBController::class, 'hapus']);
 Route::get('/pegawaicari', [PegawaiDBController::class, 'cari']);
+
+//crud tabel nilaikuliah
+Route::get('/nilaikuliah', [NilaiKuliahDBController::class, 'index']);
+Route::get('/datatambah', [NilaiKuliahDBController::class, 'tambah']);
+Route::post('/nkstore', [NilaiKuliahDBController::class, 'store']);
