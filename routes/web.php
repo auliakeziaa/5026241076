@@ -3,12 +3,14 @@
 use App\Http\Controllers\KeranjangBelanjaDBController;
 use App\Http\Controllers\NilaiKuliahDBController;
 use App\Http\Controllers\PraEASDBController;
+use App\Http\Controllers\ProdukDBController;
 use App\Http\Controllers\SiswaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DosenController;
 use App\Http\Controllers\PegawaiController;
 //use App\Http\Controllers\BlogController;
 use App\Http\Controllers\PegawaiDBController;
+use App\Http\Controllers\NilaiPesertaController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -95,3 +97,17 @@ Route::post('/siswa', [SiswaController::class, 'store'])->name('siswa.store');
 Route::get('/siswa/{nrp}/edit', [SiswaController::class, 'edit'])->name('siswa.edit');
 Route::put('/siswa/{nrp}', [SiswaController::class, 'update'])->name('siswa.update');
 Route::delete('/siswa/{nrp}', [SiswaController::class, 'destroy'])->name('siswa.destroy');
+
+//crud tabel produk
+Route::get('/produk', [ProdukDBController::class, 'index']);
+Route::get('/ptambah', [ProdukDBController::class, 'tambah']);
+Route::post('/pstore', [ProdukDBController::class, 'store']);
+Route::get('/pedit/{id}', [ProdukDBController::class, 'edit']);
+Route::post('/pupdate', [ProdukDBController::class, 'update']);
+Route::get('/phapus/{id}', [ProdukDBController::class, 'hapus']);
+Route::get('/pcari', [ProdukDBController::class, 'cari']);
+
+//crud tabel pegawai
+Route::get('/eas', [NilaiPesertaController::class, 'index']);
+Route::get('/nilaipesertatambah', [NilaiPesertaController::class, 'tambah']);
+Route::post('/nilaipesertastore', [NilaiPesertaController::class, 'store']);
